@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/badges/:config"
+  to = "/.netlify/functions/badge?c=:config"
+  status = 200

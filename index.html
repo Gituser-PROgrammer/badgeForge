@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BadgeForge - Static Badge Builder</title>
+    <meta name="description" content="Create modern Shields-style SVG badges with icons, colors, styles, export links, and downloads.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="BadgeForge home">
+        <span class="brand-mark">BF</span>
+        <span>BadgeForge</span>
+      </a>
+      <nav class="top-actions" aria-label="Quick actions">
+        <button class="icon-button" id="themeToggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <span aria-hidden="true">Dark</span>
+        </button>
+        <button class="icon-button" id="copyUrlTop" type="button" title="Copy page URL" aria-label="Copy page URL">
+          <span aria-hidden="true">URL</span>
+        </button>
+        <button class="primary-action" id="downloadTop" type="button">Download SVG</button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="preview-zone" aria-labelledby="previewTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Static SVG badge generator</p>
+          <h1 id="previewTitle">Shields-style badges, modern controls.</h1>
+          <p class="lede">Pick a programming language badge instantly, or build a custom badge with labels, logos, styles, links, and downloads.</p>
+        </div>
+
+        <div class="stage" aria-label="Badge preview">
+          <div class="preview-card">
+            <div class="preview-toolbar">
+              <span>Live badge</span>
+              <button class="ghost-button" id="resetButton" type="button">Reset</button>
+            </div>
+            <div class="badge-frame" id="badgeFrame"></div>
+            <div class="output-grid" aria-label="Generated outputs">
+              <label>
+                <span>Badge URL</span>
+                <div class="copy-row">
+                  <input id="badgeUrl" readonly>
+                  <button type="button" data-copy="badgeUrl">Copy</button>
+                </div>
+              </label>
+              <label>
+                <span>Editor URL</span>
+                <div class="copy-row">
+                  <input id="pageUrl" readonly>
+                  <button type="button" data-copy="pageUrl">Copy</button>
+                </div>
+              </label>
+              <label>
+                <span>Markdown</span>
+                <div class="copy-row">
+                  <input id="markdownCode" readonly>
+                  <button type="button" data-copy="markdownCode">Copy</button>
+                </div>
+              </label>
+              <label>
+                <span>HTML</span>
+                <div class="copy-row">
+                  <input id="htmlCode" readonly>
+                  <button type="button" data-copy="htmlCode">Copy</button>
+                </div>
+              </label>
+              <label>
+                <span>Data URI</span>
+                <div class="copy-row">
+                  <input id="dataUri" readonly>
+                  <button type="button" data-copy="dataUri">Copy</button>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="builder" aria-label="Badge customizer">
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Content</h2>
+          </div>
+          <div class="field-grid">
+            <label>
+              <span>Label</span>
+              <input id="label" value="build" maxlength="40">
+            </label>
+            <label>
+              <span>Message</span>
+              <input id="message" value="passing" maxlength="60">
+            </label>
+            <label>
+              <span>Alt text</span>
+              <input id="alt" value="build: passing" maxlength="80">
+            </label>
+          </div>
+        </aside>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Style</h2>
+          </div>
+          <div class="segmented" role="radiogroup" aria-label="Badge style">
+            <label><input type="radio" name="style" value="flat" checked><span>Flat</span></label>
+            <label><input type="radio" name="style" value="flat-square"><span>Square</span></label>
+            <label><input type="radio" name="style" value="plastic"><span>Plastic</span></label>
+            <label><input type="radio" name="style" value="for-the-badge"><span>Large</span></label>
+          </div>
+          <div class="field-grid three">
+            <label>
+              <span>Label color</span>
+              <input id="labelColor" type="color" value="#30343f">
+            </label>
+            <label>
+              <span>Message color</span>
+              <input id="messageColor" type="color" value="#2ea44f">
+            </label>
+            <label>
+              <span>Text color</span>
+              <input id="textColor" type="color" value="#ffffff">
+            </label>
+          </div>
+          <div class="inline-option">
+            <label class="switch">
+              <input id="singleColor" type="checkbox">
+              <span>Single text badge</span>
+            </label>
+          </div>
+        </aside>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Icon</h2>
+            <label class="switch">
+              <input id="showIcon" type="checkbox" checked>
+              <span>Show</span>
+            </label>
+          </div>
+          <div class="icon-tools">
+            <label class="search-field">
+              <span>Find Simple Icons</span>
+              <input id="iconSearch" placeholder="Search brand or language">
+            </label>
+            <div class="icon-results" id="iconResults" aria-label="Icon search results"></div>
+          </div>
+          <div class="field-grid">
+            <label>
+              <span>Simple Icons slug</span>
+              <input id="iconSlug" value="github" list="iconSuggestions" placeholder="github, react, npm">
+              <datalist id="iconSuggestions">
+                <option value="github"></option>
+                <option value="git"></option>
+                <option value="html5"></option>
+                <option value="css"></option>
+                <option value="npm"></option>
+                <option value="javascript"></option>
+                <option value="typescript"></option>
+                <option value="markdown"></option>
+                <option value="json"></option>
+                <option value="react"></option>
+                <option value="vuedotjs"></option>
+                <option value="svelte"></option>
+                <option value="python"></option>
+                <option value="rust"></option>
+                <option value="go"></option>
+                <option value="docker"></option>
+                <option value="netlify"></option>
+                <option value="vercel"></option>
+              </datalist>
+            </label>
+            <label>
+              <span>Icon color</span>
+              <input id="iconColor" type="color" value="#ffffff">
+            </label>
+            <label class="wide">
+              <span>Custom icon URL</span>
+              <input id="customIcon" placeholder="Optional SVG or PNG URL">
+            </label>
+          </div>
+          <div class="button-row compact">
+            <button class="secondary-action" id="pasteIconUrl" type="button">Paste Icon URL</button>
+            <button class="secondary-action" id="clearIconUrl" type="button">Clear Custom Icon</button>
+          </div>
+        </aside>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Layout</h2>
+          </div>
+          <div class="field-grid three">
+            <label>
+              <span>Padding</span>
+              <input id="padding" type="range" min="6" max="24" value="12">
+            </label>
+            <label>
+              <span>Font size</span>
+              <input id="fontSize" type="range" min="10" max="18" value="12">
+            </label>
+            <label>
+              <span>Radius</span>
+              <input id="radius" type="range" min="0" max="12" value="4">
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="secondary-action" id="copySvg" type="button">Copy SVG</button>
+            <button class="primary-action" id="downloadButton" type="button">Download SVG</button>
+          </div>
+        </aside>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Link</h2>
+            <label class="switch">
+              <input id="linkEnabled" type="checkbox">
+              <span>Clickable</span>
+            </label>
+          </div>
+          <div class="field-grid">
+            <label class="wide">
+              <span>Destination URL</span>
+              <input id="linkUrl" type="url" placeholder="https://example.com">
+            </label>
+          </div>
+        </aside>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Border</h2>
+            <label class="switch">
+              <input id="borderEnabled" type="checkbox">
+              <span>Show</span>
+            </label>
+          </div>
+          <div class="field-grid three">
+            <label>
+              <span>Color</span>
+              <input id="borderColor" type="color" value="#ffffff">
+            </label>
+            <label>
+              <span>Thickness</span>
+              <input id="borderWidth" type="range" min="1" max="6" value="1">
+            </label>
+            <label>
+              <span>Opacity</span>
+              <input id="borderOpacity" type="range" min="0.1" max="1" step="0.1" value="1">
+            </label>
+          </div>
+        </aside>
+      </section>
+
+      <section class="quick-library" aria-labelledby="languageTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Fast badges</p>
+            <h2 id="languageTitle">Programming Languages</h2>
+          </div>
+          <label class="search-field">
+            <span>Search languages</span>
+            <input id="languageSearch" placeholder="Search HTML, CSS, JavaScript...">
+          </label>
+        </div>
+        <div class="language-grid" id="languageGrid"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
